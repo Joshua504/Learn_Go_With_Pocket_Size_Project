@@ -10,13 +10,19 @@ func main() {
 
 type language string
 
+var phrasebook = map[language]string{
+	"el": "Χαίρετε Κόσμε",
+	"en": "Hello world",
+	"fr": "Bonjour le monde",
+	"he": "עולם שלום",
+	"ur": "دنیا ہیلو",
+	"vi": "Xin chào ThếGiới",
+}
+
 func greet(l language) string {
-	switch l {
-	case "en":
-		return "Hello world"
-	case "fr":
-		return "Bonjour le monde"
-	default:
-		return " "
+	greeting, ok := phrasebook[l]
+	if !ok {
+		return fmt.Sprintf("unsupported language: %q", l)
 	}
+	return greeting
 }
