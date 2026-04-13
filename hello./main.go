@@ -1,10 +1,22 @@
 package main
 
-import
+import (
+	"flag"
 	"fmt"
+)
+
+var nFlag = flag.Int("n", 1234, "help message for flag n")
 
 func main() {
-	greeting := greet("fr")
+	var lang string
+	flag.StringVar(&lang,
+		"lang",
+		"en",
+		"The required language, e.g. en, ur....")
+
+	flag.Parse()
+
+	greeting := greet(language(lang))
 	fmt.Println(greeting)
 }
 
@@ -17,6 +29,7 @@ var phrasebook = map[language]string{
 	"he": "עולם שלום",
 	"ur": "دنیا ہیلو",
 	"vi": "Xin chào ThếGiới",
+	"sp": "Hola mundo",
 }
 
 func greet(l language) string {
